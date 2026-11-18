@@ -1,8 +1,8 @@
 #!/bin/bash
 # Run all Juice Shop cycle scripts once per hour at the bottom of the hour.
-# Logs to /var/log/juice_cycle.log
+# Logs to /home/mcropsey/juice/logs/juice_cycle.log
 
-LOG_FILE="/var/log/juice_cycle.log"
+LOG_FILE="/home/mcropsey/juice/logs/juice_cycle.log"
 CYCLE_DIR="/home/mcropsey/juice"
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 

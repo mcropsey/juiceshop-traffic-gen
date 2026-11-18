@@ -22,6 +22,8 @@ so an API-security sensor can be validated against it.
 | `juice_challenge_08_excessive_data_exposure.py` | Sensitive data exposure | `GET /rest/admin/application-configuration`, `.../version` |
 | `juice_challenge_09_mass_assignment_role.py` | Mass assignment (role) | `PUT /api/Users/{id}` |
 | `juice_challenge_10_unauthenticated_access.py` | Broken access control | various user/admin endpoints, no auth |
+| `juice_challenge_11_bola_basket_unsuccessful.py` | BOLA (basket) — attempt only, all guesses rejected | `GET /rest/basket/{id}` |
+| `juice_challenge_12_bola_user_id_unsuccessful.py` | BOLA (user) — attempt only, all guesses rejected | `GET /api/Users/{id}` |
 
 ## Run
 
@@ -31,6 +33,8 @@ python3 vuln/juice_challenge_01_sql_injection_search.py
 python3 vuln/juice_challenge_02_bola_basket.py
 # ...
 python3 vuln/juice_challenge_10_unauthenticated_access.py
+python3 vuln/juice_challenge_11_bola_basket_unsuccessful.py
+python3 vuln/juice_challenge_12_bola_user_id_unsuccessful.py
 ```
 
 Each reads `juice_config.yaml` (falling back to the repo-root one) and prints
@@ -42,6 +46,10 @@ the HTTP status + whether the pattern appears to have succeeded. Exit code is
 - The scripts only **demonstrate** the pattern; they don't attempt to fully
   exploit (e.g. the password-reset script leaks the question and tries a few
   candidate answers, but a real takeover needs the victim's true answer).
+- `juice_challenge_11` / `_12` are the **unsuccessful** BOLA variants of
+  `_02` / `_03`: same attempt traffic, but the guessed ids are random values
+  outside the real id space, so every request is rejected (404, or 200 with
+  `data: null` on baskets) and no foreign record is ever returned.
 - `juice_challenge_08` deliberately does **not** print secret values — it only
   flags which sensitive keys are present in the response.
 - Re-running is safe: it only reads, or writes throwaway records (fresh

@@ -58,7 +58,7 @@ Open `juice_config.yaml` and set the things specific to your lab:
 
 ```yaml
 target:
-  base_url: "https://juice.cropseyit.com"   # <- your Juice Shop instance
+  base_url: "https://juice-nomon.cropseyit.com"   # <- your Juice Shop instance
 
 known_users:
   usernames: [carlos, jessica, michelle, sam, joshua, laura, klaus, maria, jason, bobby]
