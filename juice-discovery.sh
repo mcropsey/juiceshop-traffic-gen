@@ -2,7 +2,7 @@
 set -euo pipefail
 
 #JUICE_BASE="https://juice-nomon.cropseyit.com"
-JUICE_BASE="https://juice.cropseyit.com"
+JUICE_BASE="http://juice.cropseyit.com"
 EMAIL="admin@juice-sh.op"
 PASS="admin123"
 

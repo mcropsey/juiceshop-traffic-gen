@@ -19,12 +19,14 @@ Generates API traffic against a **OWASP Juice Shop** training instance to
 | `juice_user_cycle.py` | Normal account-cycle traffic (whoami, 2FA, security question). |
 | `juice_payment_cycle.py` | Normal payment-cycle traffic (deliverys, addresses, cards). |
 | `juice_feedback_cycle.py` | Normal feedback-cycle traffic (challenges, feedbacks). |
+| `juice-discovery.sh` | Quick curl check: logs in as the default admin and prints the HTTP status of key endpoints. |
 | `baseline/` | 10 "normal" training scripts (one behavior each). |
-| `vuln/` | 10 detection-pattern scripts (SQLi, BOLA, mass assignment, JWT…). |
+| `vuln/` | 12 detection-pattern scripts (SQLi, BOLA, mass assignment, JWT…). |
 | `run_cycle_scripts_hourly.sh` | Hourly runner for the cycle scripts. |
 | `run_baseline_hourly.sh` | Hourly runner for the baseline scripts. |
 | `requirements.txt` | Python dependencies. |
 | `juice-shop-openapi.yaml` | The Juice Shop API spec (reference for endpoints). |
+| `juice-shop-openapi.json` | The same spec as JSON (76 operations), for tools that want an OpenAPI JSON upload. |
 | `README.md` | This file. |
 
 ## Prerequisites
