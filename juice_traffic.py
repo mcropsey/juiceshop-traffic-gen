@@ -38,6 +38,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 import juice_common as jc
+import juice_surface
 
 
 def build_session():
@@ -85,20 +86,13 @@ def one_consumer_journey(idx, base, tout):
     jc.bump("warmup.register", code)
     tok = jc.login(base, email, pw, hdrs, tout)
     jc.bump("warmup.login", "ok" if tok else "fail")
-    bid = jc.get_user_id(base, tok, tout) if tok else None
     try:
-        r = auth_get(base, "/api/Products", tok, hdrs, tout); jc.bump("warmup.products", r.status_code)
-        r = requests.get(f"{base}/rest/products/search", params={"q": "juice"}, headers=hdrs, timeout=tout)
+        r = requests.get(f"{base}/rest/products/search", params={"q": random.choice(["juice", "apple", "lemon", ""])},
+                         headers=hdrs, timeout=tout)
         jc.bump("warmup.search", r.status_code)
-        if bid:
-            r = auth_get(base, f"/rest/basket/{bid}", tok, hdrs, tout); jc.bump("warmup.basket", r.status_code)
-        r = auth_get(base, "/rest/user/whoami", tok, hdrs, tout); jc.bump("warmup.whoami", r.status_code)
+        r = auth_get(base, "/api/Products", tok, hdrs, tout); jc.bump("warmup.products", r.status_code)
         r = auth_get(base, "/api/Challenges", tok, hdrs, tout); jc.bump("warmup.challenges", r.status_code)
-        if idx % 7 == 0:
-            r = requests.post(f"{base}/api/Feedbacks",
-                              json={"comment": "Great shop today.", "rating": random.randint(1, 5)},
-                              headers=hdrs, timeout=tout)
-            jc.bump("warmup.feedback", r.status_code)
+        juice_surface.journey(base, hdrs, tout, email, pw, tok, idx)
     except requests.RequestException as e:
         jc.bump("warmup.error", str(type(e).__name__))
 
