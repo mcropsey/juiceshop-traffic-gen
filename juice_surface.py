@@ -150,7 +150,8 @@ def journey(base, hdrs, tout, email, pw, tok, idx):
             if random.random() < 0.3:
                 c.r("basketitem_delete", "DELETE", f"/api/BasketItems/{item}")
                 c.r("basketitem_add", "POST", "/api/BasketItems",
-                    json={"ProductId": random.choice(product_ids(c)), "BasketId": str(bid), "quantity": 1})
+                    json={"ProductId": random.choice([x for x in product_ids(c) if x != pid] or [pid]),
+                          "BasketId": str(bid), "quantity": 1})
         c.r("coupon", "PUT", f"/rest/basket/{bid}/coupon/{random.choice(['SAVE10', 'WINTER', 'FREESHIP'])}")
     country, city, state, zipc = random.choice(COUNTRIES)
     addr = {"country": country, "fullName": "Lab Shopper", "mobileNum": random.randint(5550000000, 5559999999),
