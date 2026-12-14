@@ -93,6 +93,7 @@ def product_ids(c: S):
 
 def page_load(c: S):
     c.r("app_config", "GET", "/rest/admin/application-configuration")
+    c.r("app_version", "GET", "/rest/admin/application-version")
     c.r("languages", "GET", "/rest/languages")
     c.r("country_mapping", "GET", "/rest/country-mapping")
     c.r("continue_code", "GET", "/rest/continue-code")
@@ -208,6 +209,7 @@ def journey(base, hdrs, tout, email, pw, tok, idx):
 
     # account security (some consumers)
     if random.random() < 0.1:
+        c.r("security_question", "GET", "/rest/user/security-question", params={"email": email})
         npw = pw + "x"
         c.r("change_password", "GET", "/rest/user/change-password",
             params={"current": pw, "new": npw, "repeat": npw})
