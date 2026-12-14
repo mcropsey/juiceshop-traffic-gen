@@ -10,3 +10,4 @@ __pycache__/
 *.bak-*
 *.bak.*
 juice_config_learning.yaml
+juice_config_learning_slice.yaml

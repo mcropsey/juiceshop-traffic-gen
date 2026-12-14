@@ -164,3 +164,16 @@ Both prefer the repo `.venv` if it exists, else fall back to system `python3`.
   accounts / feedback / reviews and don't disturb the known lab users.
 - `vuln/juice_challenge_08` deliberately does not print secret values — it only
   flags which sensitive keys are present in the response.
+
+## Ongoing learning
+
+Every `run_baseline_hourly.sh` run ends by calling `run_learning_slice.sh`, which
+sends a small batch of new consumers (default 25, set `LEARN_CONSUMERS` to change)
+so the API keeps learning. Each consumer is a fresh signup + login with its own
+public client IP and token. Log: `logs/learning_slice.log`.
+
+To run one batch by hand:
+
+```
+./run_learning_slice.sh 25
+```
