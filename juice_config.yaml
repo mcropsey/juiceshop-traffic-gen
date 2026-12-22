@@ -18,7 +18,7 @@ target:
   #   Change this  -> all traffic is redirected to the new host.
   #   Must include scheme (http:// or https://). No trailing slash needed.
   #   Examples: https://juice.cropseyit.com   |   http://localhost:3000
-  base_url: "http://juice.cropseyit.com"
+  base_url: "http://juice-mikec.cropseyit.com:30000"
 
 
 # ── known_users ─────────────────────────────────────────────────────────────
