@@ -107,9 +107,6 @@ def page_load(c: S):
     c.r("feedbacks", "GET", "/api/Feedbacks")
     if random.random() < 0.5:
         c.r("memories", "GET", "/rest/memories")
-    if random.random() < 0.2:
-        c.r("ftp_list", "GET", "/ftp")
-        c.r("ftp_file", "GET", "/ftp/legal.md")
     return pid
 
 
@@ -230,12 +227,6 @@ def journey(base, hdrs, tout, email, pw, tok, idx):
                     c.r("twofa_verify", "POST", "/rest/2fa/verify", json={"tmpToken": tmp, "totpToken": totp(secret)})
                 c.r("twofa_disable", "POST", "/rest/2fa/disable", json={"password": pw})
 
-    # endpoints every client is refused on (401 for everyone) - rare
-    if random.random() < 0.05 and uid:
-        c.r("challenge_get", "GET", f"/api/Challenges/{random.randint(1, 100)}")
-        c.r("user_update", "PUT", f"/api/Users/{uid}", json={"username": ""})
-        c.r("user_delete", "DELETE", f"/api/Users/{uid}")
-        c.r("product_delete", "DELETE", f"/api/Products/{pid}")
 
     if SENSITIVE and random.random() < 0.1:
         c.r("users_list", "GET", "/api/Users")
